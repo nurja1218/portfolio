@@ -224,7 +224,7 @@ DIAGRAMS = {
     },
     # Flitto — hyper-personalization knowledge graph (쌓기 = job-worker 큐, apps/job-worker/src/queue/hyper-personalization-graph)
     "personalization": {
-        "w": 760, "h": 340, "alt": "지식그래프 기반 초개인화 쌓기와 꺼내기 흐름",
+        "w": 760, "h": 340, "alt": "지식그래프 기반 개인화 쌓기와 꺼내기 흐름",
         "groups": [{"x": 180, "y": 20, "w": 565, "h": 140, "label": "백그라운드 잡 (job-worker · EKS, 응답을 막지 않음)", "icons": ["aws:eks"]}],
         "nodes": [
             {"id": "src", "x": 10, "y": 40, "w": 155, "h": 96, "icon": "g:user", "label": ["사용자 직접 활동", "대화 요약 리포트", "AI 답변 피드백", "용어 교정 채택"]},
@@ -232,7 +232,7 @@ DIAGRAMS = {
             {"id": "jdg", "x": 420, "y": 52, "w": 310, "h": 72, "icon": "g:llm", "label": ["② 비교 LLM", "같은 사실 → 관계 강도 누적", "값이 바뀜 → 과거 값에 종료 시각, 새 값 추가"]},
             {"id": "kg", "x": 200, "y": 215, "w": 280, "h": 70, "kind": "new", "icon": "aws:rds", "label": ["사용자별 지식그래프", "RDS PostgreSQL + pgvector", "사실 = 노드 사이 관계 + 시작·종료 시각"]},
             {"id": "tr", "x": 525, "y": 190, "w": 220, "h": 52, "icon": "g:translate", "label": ["번역 프롬프트", "도메인 · 교정 용어 · 활동 배경"]},
-            {"id": "ai", "x": 525, "y": 268, "w": 220, "h": 52, "icon": "g:chat", "label": ["AI 어시스턴트 답변", "질문 이해 → 관련 사실 최대 8개"]},
+            {"id": "ai", "x": 525, "y": 268, "w": 220, "h": 52, "icon": "g:chat", "label": ["노트 AI 채팅 답변", "질문 이해 → 관련 사실 최대 8개"]},
         ],
         "edges": [
             {"from": "src", "to": "ext"},

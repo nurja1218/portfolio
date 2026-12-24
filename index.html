@@ -33,9 +33,9 @@
     <div>
       <p class="desc">AI 기반 언어 데이터 · 실시간 AI 통번역 서비스</p>
       <ul>
-        <li>해외 리전 응답 지연 해결 — DynamoDB Global Tables · 리전별 Redis 전환 (Close API <span class="num">1,673 → 327ms</span>, Create API <span class="num">2,630 → 90ms</span>)</li>
+        <li>해외 리전 응답 지연 해결 — DynamoDB Global Tables · 리전별 Redis 전환 (대화방 종료 <span class="num">1,673 → 327ms</span> · 생성 <span class="num">2,630 → 90ms</span>)</li>
         <li>실시간 메시지는 모든 리전 Redis에 발행하고 각 리전이 로컬에서 구독, 저장보다 발행을 먼저 해 저장 지연이 메시지 전달을 늦추지 않게 함</li>
-        <li>용어 교정 · AI 지시를 쌓는 사용자별 지식그래프로 번역·AI 어시스턴트 초개인화, 상용 반영</li>
+        <li>용어 교정 · AI 지시를 쌓는 사용자별 지식그래프 기반 개인화 — 번역 · 노트 AI 채팅에 반영, 상용</li>
         <li>LangSmith 프롬프트 버전 관리 — 배포 없이 1분 내 반영, 결과표로 버전 비교 후 운영 태그 이동</li>
         <li>제품 도메인 오너 — PRD · Figma 시안 · 서버/클라 명세 작성, 직군별 컨펌 후 개발 분배 (진행 중)</li>
         <li>멀티 리전 로그 수집(OpenSearch) · 디스크 알림 구축, 시크릿 변경 파이프라인 · 자동 롤백 배포</li>

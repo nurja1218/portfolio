@@ -29,14 +29,14 @@
         <dt>문제</dt><dd>해외 리전에서 쓰면 국내보다 4~5배 느리다는 피드백. 유력한 원인은 서울 리전에 묶인 DB·Redis 쓰기 왕복(1회 약 150ms)이 요청마다 여러 번 발생하는 구조.</dd>
         <dt>판단</dt><dd>Aurora Global Database·Aurora DSQL 검토 — 쓰기는 여전히 한 리전이거나 대륙 간 미지원이고 비용도 더 높아 보류. 실시간성이 강한 데이터만 DynamoDB와 Redis를 활용한 리전 로컬 쓰기로 옮기기로 결정.</dd>
         <dt>해결</dt><dd>대화방·세션·참가자 연결 수를 DynamoDB Global Tables로, 작업 큐를 리전별 Redis로 옮기고, 실시간 메시지는 모든 리전에 발행해 각 리전에서 구독. PostgreSQL은 응답을 기다리지 않고 뒤따라 쓰게 하고(DynamoDB 실패 시 PostgreSQL로 처리), 설정값 하나로 DynamoDB를 끄면 PostgreSQL에 바로 쓰는 기존 구조로 돌아가게 함.</dd>
-        <dt>결과</dt><dd>Close API <span class="num">1,673 → 327ms (-80%)</span>, Create API <span class="num">2,630 → 90ms (-97%)</span> — 해외 상황을 재현한 개발 환경에서 15회 측정. 남은 병목은 Pub/Sub fan-out.</dd>
+        <dt>결과</dt><dd>대화방 종료 <span class="num">1,673 → 327ms (-80%)</span> · 생성 <span class="num">2,630 → 90ms (-97%)</span> — 해외 상황을 재현한 개발 환경에서 15회 측정. 남은 병목은 Pub/Sub fan-out.</dd>
       </dl>
     </article>
 
     <article class="case" id="personalization">
-      <h3>지식그래프 기반 초개인화</h3>
+      <h3>지식그래프 기반 개인화</h3>
       <div class="tags"><span class="tag">2026.01 – 2026.10</span><span class="tag role">단독 · 설계 · 구현 · 상용 반영</span><span class="break"></span><span class="tag">PostgreSQL · pgvector · LLM</span></div>
-      <figure><img src="assets/diagrams/personalization.svg?v=e56b13aa" alt="지식그래프 기반 초개인화 흐름"></figure>
+      <figure><img src="assets/diagrams/personalization.svg?v=f1f516e5" alt="지식그래프 기반 개인화 흐름"></figure>
       <dl class="psr">
         <dt>문제</dt><dd>사용자가 여러 번 고친 용어, 직접 준 지시, 자신의 분야와 대화 맥락을 번역 · AI 답변이 기억하지 못해, 쓸수록 나에게 맞춰지는 개인화를 체감할 수 없었음.</dd>
         <dt>해결</dt><dd>사용자의 행동(용어 수정 · AI에 준 지시 등)과 정보를 LLM이 뽑아, 무엇과 무엇이 어떤 관계인지를 시간 정보와 함께 사용자별 지식그래프로 저장 · 업데이트하고, 정보가 바뀌면 최신 정보를 우선으로 번역 · AI 답변에 활용. 쌓는 작업은 백그라운드로 처리.</dd>
