@@ -38,6 +38,7 @@ h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: 
 .job .desc { color: var(--muted); font-size: 13px; margin: 0 0 6px; }
 .job ul { margin: 0; padding-left: 18px; }
 .job li { margin: 2px 0; }
+.job li b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .num { font-variant-numeric: tabular-nums; font-weight: 600; }
 
 .skills { display: grid; grid-template-columns: 180px 1fr; gap: 6px 24px; font-size: 14px; }
@@ -100,16 +101,16 @@ footer { color: var(--muted); font-size: 12px; margin-top: 56px; }
     --bg: #ffffff; --fg: #1f2328; --muted: #57606a; --line: #d0d7de; --soft: #f6f8fa;
     --accent: #0550ae; --tag: #f1f3f5; --tagfg: #3d444d; --role: #0550ae; --wip: #fff8c5; --wipfg: #7d4e00;
   }
-  @page { size: A4; margin: 14mm 14mm 12mm; }
-  body { font-size: 9.5pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 16mm 16mm 12mm; }
+  body { font-size: 10pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   main { max-width: none; padding: 0; }
   nav.top, footer { display: none; }
   header.hero h1 { font-size: 20pt; }
   .intro { margin-top: 10px; }
-  h2 { margin: 12px 0 8px; padding-bottom: 4px; break-after: avoid; }
+  h2 { margin: 10px 0 6px; padding-bottom: 4px; break-after: avoid; }
   .job, .skills { grid-template-columns: 130px 1fr; gap: 2px 16px; }
   .job, .case, .skills > *, .briefs li, .detail-cta { break-inside: avoid; }
-  .job { margin-bottom: 10px; }
+  .job { margin-bottom: 7px; }
   .job li { margin: 1px 0; }
   .case { padding: 12px 14px; margin-bottom: 12px; }
   .case figure { padding: 4px; }

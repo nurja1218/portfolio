@@ -33,12 +33,12 @@
     <div>
       <p class="desc">AI 기반 언어 데이터 · 실시간 AI 통번역 서비스</p>
       <ul>
-        <li>해외 리전 응답 지연 해결 — DynamoDB Global Tables · 리전별 Redis 전환 (대화방 종료 <span class="num">1,673 → 327ms</span> · 생성 <span class="num">2,630 → 90ms</span>)</li>
-        <li>실시간 메시지는 모든 리전 Redis에 발행하고 각 리전이 로컬에서 구독, 저장보다 발행을 먼저 해 저장 지연이 메시지 전달을 늦추지 않게 함</li>
-        <li>용어 교정 · AI 지시를 쌓는 사용자별 지식그래프 기반 개인화 — 번역 · 노트 AI 채팅에 반영, 상용</li>
-        <li>LangSmith 프롬프트 버전 관리 — 배포 없이 1분 내 반영, 결과표로 버전 비교 후 운영 태그 이동</li>
-        <li>제품 도메인 오너 — PRD · Figma 시안 · 서버/클라 명세 작성, 직군별 컨펌 후 개발 분배 (진행 중)</li>
-        <li>멀티 리전 로그 수집(OpenSearch) · 디스크 알림 구축, 시크릿 변경 파이프라인 · 자동 롤백 배포</li>
+        <li><b>해외 리전 응답 1,673 → 327ms</b> — DynamoDB Global Tables · 리전 Redis로 쓰기 로컬화</li>
+        <li><b>실시간 메시지 전달을 저장 지연과 분리</b> — 모든 리전 Redis에 발행 · 리전 로컬 구독, 발행을 먼저</li>
+        <li><b>고친 용어가 다음 번역부터 자동 적용</b> — 사용자별 지식그래프 기반 개인화, 번역 · 노트 AI 채팅에 반영</li>
+        <li><b>프롬프트 수정 적용 배포 → 1분</b> — LangSmith 버전 관리, 결과표로 버전 비교 후 운영 태그 이동</li>
+        <li><b>제품 도메인 오너(진행 중)</b> — PRD · Figma 시안 · 서버/클라 명세 작성 후 개발 분배</li>
+        <li><b>로그 · 배포 운영 안정화</b> — OpenSearch 로그 수집, 디스크 알림, 시크릿 교체, 자동 롤백 배포</li>
       </ul>
     </div>
   </section>
@@ -48,11 +48,11 @@
     <div>
       <p class="desc">100만 사용자 · 2,000개 이상 브랜드의 주얼리 버티컬 커머스</p>
       <ul>
-        <li>선물 가능 상품 영역 확대로 선물 주문 건수 <span class="num">10배</span> 이상 증대</li>
-        <li>추천 상품 스케줄러 재구축 — 행동 집계 기반 점수 계산 · 배치 병렬 처리 (<span class="num">60분 → 15분</span>)</li>
-        <li>알림톡 발송을 Redis 큐 기반 메시지 워커로 분리 · 재시도 설계</li>
-        <li>Feature Flag 기반 Trunk-Based 개발 공동 설계 · Swagger API별 배포 상태 라벨 구현</li>
-        <li>Elasticsearch 스냅샷 마이그레이션 자동화(Step Functions · Lambda), AWS 최소 권한 정책 수립</li>
+        <li><b>선물 주문 건수 10배 이상</b> — 선물 가능 상품 영역 확대</li>
+        <li><b>추천 상품 스케줄러 60분 → 15분</b> — 행동 로그를 매일 집계로 바꾸고 점수 계산을 배치 병렬 처리</li>
+        <li><b>알림톡 100만 명 발송을 워커로 분리</b> — Redis 큐 워커, 실패 건만 재시도</li>
+        <li><b>Feature Flag 기반 Trunk-Based 개발</b> — 공동 설계, Swagger API별 배포 상태 라벨 구현</li>
+        <li><b>Elasticsearch 스냅샷 이관 자동화</b> — Step Functions · Lambda, AWS 최소 권한 정책 수립</li>
       </ul>
     </div>
   </section>
@@ -62,10 +62,10 @@
     <div>
       <p class="desc">물류 배송 모니터링 솔루션 · 시드 라운드 합류, MVP부터 시리즈 B까지</p>
       <ul>
-        <li>물류 통합 관제 플랫폼 백엔드 · 산업군 규칙 분리 · 무중단 이관 (배송 <span class="num">200만 건</span> · 시계열 <span class="num">5억 건</span>)</li>
-        <li>기능 기준 서버 분리 중 알림 · 고객사 연동(Lambda) 구현, 사내 관리자(RMS) 백엔드 단독 개발</li>
-        <li>고객사 연동 API 지연 개선 — 중복 검사 쿼리 묶음 조회 (<span class="num">20초 → 5초</span>)</li>
-        <li>InfluxDB로 디바이스 시계열 분리, GraphQL Subscription 실시간 업데이트</li>
+        <li><b>물류 관제 플랫폼 배송 200만 · 시계열 5억 건</b> — 백엔드 개발, 산업군 규칙 분리, 무중단 이관</li>
+        <li><b>알림 · 고객사 연동 Lambda, 관리자 백엔드 단독 개발</b> — 기능 기준 서버 분리 중</li>
+        <li><b>고객사 연동 API 20초 → 5초</b> — 중복 검사 쿼리 묶음 조회</li>
+        <li><b>디바이스 시계열 실시간 업데이트</b> — InfluxDB 분리, GraphQL Subscription</li>
       </ul>
     </div>
   </section>
@@ -75,8 +75,8 @@
     <div>
       <p class="desc">제스처로 IT 기기를 제어하는 웨어러블 디바이스</p>
       <ul>
-        <li>모션 입력을 사용자 설정 이벤트로 변환하는 제어 프로그램 개발 (Python · Flask · PyQt)</li>
-        <li>미국·일본 크라우드펀딩(12만 달러 · 1,000만 엔 이상) 제품 개발 참여</li>
+        <li><b>제스처 제어 프로그램 개발</b> — 모션 입력을 사용자 설정 이벤트로 변환 (Python · Flask · PyQt)</li>
+        <li><b>크라우드펀딩 12만 달러 · 1,000만 엔 이상 제품 개발 참여</b> — 미국 · 일본</li>
       </ul>
     </div>
   </section>

@@ -22,7 +22,7 @@
     <h2>플리토 · 실시간 AI 통번역</h2>
 
     <article class="case" id="latency">
-      <h3>글로벌 리전 레이턴시 개선</h3>
+      <h3>글로벌 리전 레이턴시 개선 — 대화방 종료 1,673 → 327ms</h3>
       <div class="tags"><span class="tag">2025.11 – 2026.05</span><span class="tag role">단독 · 설계 · 구현</span><span class="break"></span><span class="tag">DynamoDB · Redis · PostgreSQL</span><a class="tag" href="https://github.com/nurja1218/regional-write-latency-lab">재현 실험 코드 →</a></div>
       <figure><img src="assets/diagrams/latency.svg?v=800758d4" alt="글로벌 리전 레이턴시 개선 전후 구조"></figure>
       <dl class="psr">
@@ -34,7 +34,7 @@
     </article>
 
     <article class="case" id="personalization">
-      <h3>지식그래프 기반 개인화</h3>
+      <h3>지식그래프 기반 개인화 — 한 번 고친 용어는 다음 번역부터</h3>
       <div class="tags"><span class="tag">2026.01 – 2026.10</span><span class="tag role">단독 · 설계 · 구현 · 상용 반영</span><span class="break"></span><span class="tag">PostgreSQL · pgvector · LLM</span></div>
       <figure><img src="assets/diagrams/personalization.svg?v=f1f516e5" alt="지식그래프 기반 개인화 흐름"></figure>
       <dl class="psr">
@@ -45,7 +45,7 @@
     </article>
 
     <article class="case" id="llm-prompt">
-      <h3>LLM 프롬프트 관리 체계</h3>
+      <h3>LLM 프롬프트 관리 체계 — 프롬프트 수정 적용 배포 → 1분</h3>
       <div class="tags"><span class="tag">2026.06</span><span class="tag role">단독 · 설계 · 구현</span><span class="break"></span><span class="tag">LangSmith</span></div>
       <figure><img src="assets/diagrams/llm-prompt.svg?v=19baf505" alt="LLM 프롬프트 관리 흐름"></figure>
       <dl class="psr">
@@ -98,7 +98,7 @@
     <h2>비주얼 · 주얼리 버티컬 커머스</h2>
 
     <article class="case" id="recommend">
-      <h3>추천 상품 스케줄러 재구축</h3>
+      <h3>추천 상품 스케줄러 재구축 — 60분 → 15분</h3>
       <div class="tags"><span class="tag">2024.06 – 2024.11</span><span class="tag role">단독 · 설계 · 구현</span><span class="break"></span><span class="tag">MySQL · MongoDB · Elasticsearch · Bull</span></div>
       <figure><img src="assets/diagrams/recommend.svg?v=9e5b6bd5" alt="추천 상품 스케줄러 흐름"></figure>
       <dl class="psr">
@@ -180,7 +180,7 @@
     </article>
 
     <article class="case" id="willog-adapter">
-      <h3>공통 배송 흐름 + 산업군 규칙</h3>
+      <h3>공통 배송 흐름 + 산업군 규칙 — 같은 코드베이스로 플랫폼 3종 출시</h3>
       <div class="tags"><span class="tag role">공동 · 플랫폼 백엔드 대부분 구현</span><span class="tag">사수가 전 코드 리뷰</span><span class="break"></span><span class="tag">의약품 · GMP 검증 · 해상 고가 화물</span><span class="tag">디바이스 호환</span></div>
       <figure><img src="assets/diagrams/willog-adapter.svg?v=2daab400" alt="공통 배송 흐름과 산업군 규칙"></figure>
       <dl class="psr">
